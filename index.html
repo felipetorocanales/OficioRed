@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OficioRed | Encuentra Profesionales de Confianza en tu Barrio</title>
+  <meta name="description" content="La plataforma digital que digitaliza el boca a boca. Encuentra gasfíteres, cerrajeros, contadores, administradores y más. Agenda y paga 100% seguro.">
+  
+  <!-- Hojas de estilo y Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Iconos Lucide CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  
+  <div id="app">
+    <!-- Navbar Principal -->
+    <header id="main-header">
+      <nav class="navbar">
+        <a href="#" class="logo" id="nav-logo-btn">
+          <i data-lucide="users"></i>
+          <span>Oficio<strong>Red</strong></span>
+        </a>
+        
+        <ul class="nav-links">
+          <li><a href="#" class="nav-link active" id="nav-home-btn">Inicio</a></li>
+          <li><a href="#" class="nav-link" id="nav-search-btn">Buscar Oficios</a></li>
+        </ul>
+        
+        <div class="auth-buttons" id="nav-auth-section">
+          <!-- Renderizado dinámico desde JS -->
+          <button class="btn btn-secondary btn-sm" id="login-trigger-btn">Ingresar</button>
+          <button class="btn btn-primary btn-sm" id="register-trigger-btn">Registrarse</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ================= VISTAS PRINCIPALES ================= -->
+
+    <!-- VISTA 1: LANDING PAGE -->
+    <main id="landing-view" class="view-section active">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-container">
+          <div class="badge-mouth">
+            <i data-lucide="sparkles" style="width: 16px; height: 16px;"></i>
+            El boca a boca, ahora digital y seguro
+          </div>
+          <h1 class="hero-title">Encuentra al profesional que necesitas, recomendado por tus vecinos</h1>
+          <p class="hero-subtitle">¿Buscas un gasfíter de confianza, un cerrajero urgente o un administrador para tu edificio? OficioRed te conecta con los mejores profesionales locales con pagos protegidos.</p>
+          
+          <!-- Buscador inline -->
+          <div class="search-container">
+            <div class="search-field">
+              <i data-lucide="search"></i>
+              <input type="text" id="hero-search-input" placeholder="¿Qué oficio necesitas? (ej. gasfiter, contador...)">
+            </div>
+            <div class="search-field">
+              <i data-lucide="map-pin"></i>
+              <select id="hero-location-select">
+                <option value="">Todas las comunas</option>
+                <option value="Santiago Centro">Santiago Centro</option>
+                <option value="Providencia">Providencia</option>
+                <option value="Las Condes">Las Condes</option>
+                <option value="Vitacura">Vitacura</option>
+                <option value="Ñuñoa">Ñuñoa</option>
+                <option value="Maipú">Maipú</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="hero-search-submit-btn">
+              <span>Buscar</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categorías Populares -->
+      <section class="categories-section">
+        <div class="section-header">
+          <h2>Categorías más buscadas</h2>
+          <p>Los oficios que más cuesta encontrar recomendados, listos para ayudarte.</p>
+        </div>
+        <div class="categories-grid" id="categories-container">
+          <!-- Renderizado dinámico de categorías -->
+        </div>
+      </section>
+
+      <!-- Profesionales Destacados (Boca a boca) -->
+      <section class="featured-section">
+        <div class="featured-container">
+          <div class="section-header">
+            <h2>Profesionales destacados esta semana</h2>
+            <p>Con las mejores calificaciones de la comunidad y trabajos finalizados con éxito.</p>
+          </div>
+          <div class="cards-grid" id="featured-professionals-container">
+            <!-- Renderizado dinámico de profesionales destacados -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Cómo funciona -->
+      <section class="how-it-works">
+        <div class="section-header">
+          <h2>¿Cómo funciona OficioRed?</h2>
+          <p>Uniendo la confianza del boca a boca con la comodidad y seguridad de lo digital.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Busca el oficio</h3>
+            <p>Filtra por tipo de labor, comuna, valor por hora y lee calificaciones de clientes reales.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Agenda el día y hora</h3>
+            <p>Selecciona la fecha que más te acomode directamente desde el calendario del profesional.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Paga de forma segura</h3>
+            <p>El dinero se retiene en la plataforma y solo se libera al profesional una vez completado el servicio.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3>Califica y recomienda</h3>
+            <p>Ayuda a mantener la red confiable calificando el trabajo. ¡Alimenta el boca a boca!</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VISTA 2: BUSCADOR / DIRECTORIO -->
+    <main id="search-view" class="view-section">
+      <div class="search-page">
+        <!-- Barra lateral de filtros -->
+        <aside class="filters-sidebar">
+          <h3>Filtros</h3>
+          <hr style="border:0; border-top:1px solid var(--border); margin: 1rem 0;">
+          
+          <div class="filter-group">
+            <label for="filter-search">Buscar texto</label>
+            <input type="text" id="filter-search" placeholder="Nombre o palabra clave...">
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-category">Oficio/Categoría</label>
+            <select id="filter-category">
+              <option value="">Todas las categorías</option>
+              <option value="gasfiter">Gasfitería</option>
+              <option value="contador">Contabilidad</option>
+              <option value="cerrajero">Cerrajería</option>
+              <option value="vendedor_autos">Asesoría Automotriz</option>
+              <option value="administrador">Administración</option>
+              <option value="electricista">Electricidad</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-location">Ubicación (Comuna)</label>
+            <select id="filter-location">
+              <option value="">Todas las comunas</option>
+              <option value="Santiago Centro">Santiago Centro</option>
+              <option value="Providencia">Providencia</option>
+              <option value="Las Condes">Las Condes</option>
+              <option value="Vitacura">Vitacura</option>
+              <option value="Ñuñoa">Ñuñoa</option>
+              <option value="Maipú">Maipú</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Calificación mínima</label>
+            <label><input type="radio" name="filter-rating" value="0" checked> Cualquiera</label>
+            <label><input type="radio" name="filter-rating" value="4.5"> 4.5+ estrellas</label>
+            <label><input type="radio" name="filter-rating" value="4.8"> 4.8+ estrellas</label>
+          </div>
+
+          <button class="btn btn-secondary btn-sm" id="btn-reset-filters" style="width: 100%;">
+            <i data-lucide="rotate-ccw"></i> Limpiar filtros
+          </button>
+        </aside>
+
+        <!-- Resultados -->
+        <section class="results-container">
+          <div class="search-results-header">
+            <div>
+              <h2 id="search-title">Todos los profesionales</h2>
+              <p id="search-count" style="color: var(--text-muted); font-size: 0.9rem;">Cargando resultados...</p>
+            </div>
+          </div>
+          <div class="cards-grid" id="search-results-grid">
+            <!-- Renderizado dinámico de profesionales encontrados -->
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- VISTA 3: INTRANET CLIENTE -->
+    <main id="client-dashboard" class="view-section">
+      <div class="dashboard-container">
+        <h2 style="margin-bottom: 1.5rem;" id="client-dashboard-title">Mi Panel de Cliente</h2>
+        
+        <div class="dashboard-layout">
+          <!-- Sidebar del Dashboard -->
+          <aside class="dashboard-sidebar">
+            <ul class="dash-menu">
+              <li class="dash-menu-item active" data-tab="client-bookings">
+                <i data-lucide="calendar"></i> Mis Contrataciones
+              </li>
+              <li class="dash-menu-item" id="btn-client-logout">
+                <i data-lucide="log-out"></i> Cerrar Sesión
+              </li>
+            </ul>
+          </aside>
+
+          <!-- Contenido del Dashboard -->
+          <section class="dashboard-content" id="client-dashboard-content">
+            <!-- Renderizado dinámico de reservas contratadas -->
+            <h3>Mis Servicios Agendados</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Revisa el estado de tus citas, obtén el contacto del profesional y califica el servicio recibido.</p>
+            
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Profesional</th>
+                    <th>Oficio</th>
+                    <th>Fecha y Hora</th>
+                    <th>Valor</th>
+                    <th>Estado de Pago</th>
+                    <th>Estado Servicio</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="client-bookings-table-body">
+                  <!-- Filas dinámicas -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- VISTA 4: INTRANET PROFESIONAL -->
+    <main id="professional-dashboard" class="view-section">
+      <div class="dashboard-container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <h2 id="professional-dashboard-title">Intranet del Profesional</h2>
+          <span class="prof-tag" id="prof-badge-status" style="font-size: 0.9rem; padding: 0.25rem 0.75rem;">Profesional Verificado</span>
+        </div>
+        
+        <div class="dashboard-layout">
+          <!-- Sidebar de Intranet -->
+          <aside class="dashboard-sidebar">
+            <ul class="dash-menu">
+              <li class="dash-menu-item active" data-tab="prof-summary" id="tab-prof-summary-btn">
+                <i data-lucide="bar-chart-2"></i> Resumen
+              </li>
+              <li class="dash-menu-item" data-tab="prof-agenda" id="tab-prof-agenda-btn">
+                <i data-lucide="calendar-range"></i> Agenda / Trabajos
+              </li>
+              <li class="dash-menu-item" data-tab="prof-contacts" id="tab-prof-contacts-btn">
+                <i data-lucide="contact"></i> Clientes
+              </li>
+              <li class="dash-menu-item" data-tab="prof-ratings" id="tab-prof-ratings-btn">
+                <i data-lucide="star"></i> Calificaciones
+              </li>
+              <li class="dash-menu-item" id="btn-prof-logout">
+                <i data-lucide="log-out"></i> Cerrar Sesión
+              </li>
+            </ul>
+          </aside>
+
+          <!-- Contenido de Intranet -->
+          <section class="dashboard-content">
+            
+            <!-- SUBTAB 1: RESUMEN -->
+            <div id="subtab-prof-summary" class="subtab-content active">
+              <h3>Tu Resumen General</h3>
+              <p style="color: var(--text-muted); margin-bottom: 2rem;">Monitorea tus ingresos, calificaciones y próximos servicios.</p>
+              
+              <!-- Cards de estadísticas -->
+              <div class="stat-grid">
+                <div class="stat-card">
+                  <div class="stat-icon"><i data-lucide="dollar-sign"></i></div>
+                  <div class="stat-info">
+                    <h5>Ingresos Totales</h5>
+                    <p id="stat-total-earnings">$0</p>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon"><i data-lucide="clock"></i></div>
+                  <div class="stat-info">
+                    <h5>Pagos Pendientes</h5>
+                    <p id="stat-pending-payments">$0</p>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon" style="background-color: #fef3c7; color: var(--secondary);"><i data-lucide="star"></i></div>
+                  <div class="stat-info">
+                    <h5>Calificación</h5>
+                    <p id="stat-average-rating">0.0</p>
+                  </div>
+                </div>
+              </div>
+
+              <h4 style="margin-bottom: 1rem;">Próximos Servicios en Agenda</h4>
+              <div class="table-container">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Cliente</th>
+                      <th>Fecha y Hora</th>
+                      <th>Descripción del Trabajo</th>
+                      <th>Monto</th>
+                      <th>Estado Pago</th>
+                      <th>Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody id="prof-summary-table-body">
+                    <!-- Dinámico -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- SUBTAB 2: AGENDA DETALLADA -->
+            <div id="subtab-prof-agenda" class="subtab-content" style="display: none;">
+              <h3>Agenda Completa de Trabajos</h3>
+              <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Historial y próximos agendamientos de tus servicios.</p>
+              
+              <div class="table-container">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Cliente</th>
+                      <th>Contacto</th>
+                      <th>Fecha / Hora</th>
+                      <th>Trabajo</th>
+                      <th>Monto</th>
+                      <th>Estado Pago</th>
+                      <th>Estado Servicio</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="prof-agenda-table-body">
+                    <!-- Dinámico -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- SUBTAB 3: CONTACTOS -->
+            <div id="subtab-prof-contacts" class="subtab-content" style="display: none;">
+              <h3>Directorio de Clientes</h3>
+              <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Datos de contacto de los clientes que han agendado tus servicios.</p>
+              <div class="table-container">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nombre</th>
+                      <th>Teléfono</th>
+                      <th>Correo Electrónico</th>
+                      <th>Último Servicio</th>
+                    </tr>
+                  </thead>
+                  <tbody id="prof-contacts-table-body">
+                    <!-- Dinámico -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- SUBTAB 4: CALIFICACIONES -->
+            <div id="subtab-prof-ratings" class="subtab-content" style="display: none;">
+              <h3>Comentarios de Clientes</h3>
+              <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Historial de calificaciones que alimentan tu reputación (boca a boca).</p>
+              <div class="review-list" id="prof-ratings-container">
+                <!-- Dinámico -->
+              </div>
+            </div>
+
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>OficioRed</h3>
+          <p>Reinventando la recomendación del boca a boca para la era digital. Encuentra, agenda y contrata de forma transparente y segura a los profesionales de tu zona.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Para Clientes</h4>
+          <ul>
+            <li><a href="#" id="foot-search-link">Buscar Oficios</a></li>
+            <li><a href="#" id="foot-how-link">¿Cómo Funciona?</a></li>
+            <li><a href="#">Garantía de Pago</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Para Profesionales</h4>
+          <ul>
+            <li><a href="#" id="foot-register-prof-link">Ofrecer mis servicios</a></li>
+            <li><a href="#">Comisiones y Tarifas</a></li>
+            <li><a href="#">Soporte Técnico</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Contacto</h4>
+          <ul>
+            <li>soporte@oficiored.cl</li>
+            <li>Santiago, Chile</li>
+            <li>+56 2 2345 6789</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 OficioRed. Todos los derechos reservados. Diseñado para impulsar la economía local.</p>
+        <p>Términos de Servicio | Privacidad</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= MODALES DE LA APLICACIÓN ================= -->
+
+  <!-- 1. MODAL DE AUTENTICACIÓN (LOGIN / REGISTRO) -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="auth-modal-title">Acceder a OficioRed</h3>
+        <button class="modal-close" id="auth-modal-close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Pestañas para elegir Login o Registro -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login-btn">Ingresar</button>
+          <button class="auth-tab" id="tab-register-btn">Registrarse</button>
+        </div>
+
+        <div class="error-alert" id="auth-error-alert">Error en las credenciales.</div>
+
+        <!-- FORMULARIO 1: INGRESO (LOGIN) -->
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">Correo Electrónico</label>
+            <input type="email" id="login-email" required placeholder="ejemplo@correo.com">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Contraseña</label>
+            <input type="password" id="login-password" required placeholder="••••••••">
+          </div>
+          
+          <div style="background-color: var(--primary-light); padding: 0.75rem; border-radius: var(--radius-md); font-size: 0.8rem; margin-bottom: 1.25rem; border: 1px dashed var(--primary);">
+            <strong>Cuentas de prueba (Contraseña: 123):</strong><br>
+            • Cliente: <code>cliente@correo.com</code><br>
+            • Gasfíter: <code>gasfiter@correo.com</code><br>
+            • Contadora: <code>contador@correo.com</code>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Entrar</button>
+        </form>
+
+        <!-- FORMULARIO 2: REGISTRO -->
+        <form id="register-form" style="display: none;">
+          <div class="form-group">
+            <label for="register-role">¿Qué tipo de cuenta necesitas?</label>
+            <select id="register-role">
+              <option value="client">Quiero buscar y contratar servicios (Cliente)</option>
+              <option value="professional">Quiero ofrecer mi oficio/servicio (Profesional)</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="register-name">Nombre Completo</label>
+            <input type="text" id="register-name" required placeholder="Juan Pérez">
+          </div>
+          
+          <div class="form-group">
+            <label for="register-email">Correo Electrónico</label>
+            <input type="email" id="register-email" required placeholder="juan.perez@correo.com">
+          </div>
+
+          <div class="form-group">
+            <label for="register-password">Contraseña</label>
+            <input type="password" id="register-password" required placeholder="Mínimo 6 caracteres">
+          </div>
+
+          <!-- Campos adicionales si se registra como profesional -->
+          <div id="prof-register-fields" style="display: none; border-top: 1px dashed var(--border); padding-top: 1rem; margin-top: 1rem;">
+            <h4 style="margin-bottom: 1rem; font-size: 0.95rem;">Información del Oficio</h4>
+            
+            <div class="form-group">
+              <label for="register-prof-title">Título/Especialidad Breve</label>
+              <input type="text" id="register-prof-title" placeholder="Ej. Cerrajero 24 horas certificado">
+            </div>
+
+            <div class="form-group">
+              <label for="register-prof-category">Oficio/Categoría</label>
+              <select id="register-prof-category">
+                <option value="gasfiter">Gasfitería</option>
+                <option value="contador">Contabilidad</option>
+                <option value="cerrajero">Cerrajería</option>
+                <option value="vendedor_autos">Asesoría Automotriz</option>
+                <option value="administrador">Administración</option>
+                <option value="electricista">Electricidad</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="register-prof-price">Precio por Hora / Tarifa Base (CLP)</label>
+              <input type="number" id="register-prof-price" placeholder="15000">
+            </div>
+
+            <div class="form-group">
+              <label for="register-prof-location">Comuna de Operación Principal</label>
+              <select id="register-prof-location">
+                <option value="Santiago Centro">Santiago Centro</option>
+                <option value="Providencia">Providencia</option>
+                <option value="Las Condes">Las Condes</option>
+                <option value="Vitacura">Vitacura</option>
+                <option value="Ñuñoa">Ñuñoa</option>
+                <option value="Maipú">Maipú</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="register-prof-phone">Teléfono de Contacto</label>
+              <input type="text" id="register-prof-phone" placeholder="Ej. +56 9 1234 5678">
+            </div>
+
+            <div class="form-group">
+              <label for="register-prof-desc">Descripción de tus Servicios</label>
+              <textarea id="register-prof-desc" rows="3" placeholder="Explica detalladamente qué haces, tu experiencia y tu modo de trabajo..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Crear Cuenta</button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MODAL DETALLE DE PROFESIONAL (PERFIL PÚBLICO) -->
+  <div class="modal-backdrop" id="prof-detail-modal">
+    <div class="modal-content prof-detail-modal">
+      <div class="modal-header">
+        <h3>Detalle del Profesional</h3>
+        <button class="modal-close" id="prof-detail-close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="prof-detail-body">
+        <!-- Renderizado dinámico del perfil -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. MODAL DE AGENDAMIENTO Y PAGO (STEPPER) -->
+  <div class="modal-backdrop" id="booking-modal">
+    <div class="modal-content booking-modal">
+      <div class="modal-header">
+        <h3>Agendar Servicio</h3>
+        <button class="modal-close" id="booking-modal-close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Indicador de pasos -->
+        <div class="stepper">
+          <div class="step active" id="step-header-1">
+            <div class="step-circle">1</div>
+            Fecha y Hora
+          </div>
+          <div class="step" id="step-header-2">
+            <div class="step-circle">2</div>
+            Requerimientos
+          </div>
+          <div class="step" id="step-header-3">
+            <div class="step-circle">3</div>
+            Pago Seguro
+          </div>
+        </div>
+
+        <div class="error-alert" id="booking-error-alert">Por favor, rellene todos los campos requeridos.</div>
+
+        <!-- PASO 1: CALENDARIO Y HORA -->
+        <div class="booking-step-content active" id="booking-step-1">
+          <h4 style="margin-bottom: 0.5rem;">1. Selecciona el día de la visita</h4>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">Haz clic sobre el día que te acomode del mes de Mayo 2026.</p>
+          
+          <div style="font-weight: bold; text-align: center;" id="calendar-month-name">Mayo 2026</div>
+          <div class="calendar-grid" id="booking-calendar-grid">
+            <!-- Rellenado dinámicamente con JS -->
+          </div>
+
+          <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">2. Elige un bloque horario</h4>
+          <div class="time-slots" id="booking-time-slots">
+            <!-- Bloques dinámicos -->
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; margin-top: 2rem;">
+            <button class="btn btn-primary" id="booking-next-1-btn">Continuar <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- PASO 2: DESCRIPCIÓN DEL REQUERIMIENTO -->
+        <div class="booking-step-content" id="booking-step-2">
+          <h4>Describe el problema o requerimiento</h4>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Esta información le llegará directamente al profesional antes de la visita.</p>
+          
+          <div class="form-group">
+            <label for="booking-job-desc">Detalle del trabajo a realizar</label>
+            <textarea id="booking-job-desc" rows="5" required placeholder="Escribe aquí los detalles. Por ejemplo: 'La llave del lavaplatos gotea constantemente y necesito cambiar el flexible principal...'"></textarea>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+            <button class="btn btn-secondary" id="booking-prev-2-btn"><i data-lucide="arrow-left"></i> Atrás</button>
+            <button class="btn btn-primary" id="booking-next-2-btn">Continuar al Pago <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- PASO 3: DETALLES DE PAGO Y PASARELA WEBPAY -->
+        <div class="booking-step-content" id="booking-step-3">
+          <h4>Resumen de Contratación</h4>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem;">Revisa el detalle de cobro antes de proceder al pago seguro.</p>
+          
+          <div class="summary-card">
+            <div class="summary-row">
+              <span id="payment-summary-prof-name">Profesional: Roberto Gómez</span>
+              <span id="payment-summary-date">22 Mayo, 2026 a las 10:00</span>
+            </div>
+            <div class="summary-row">
+              <span>Tarifa Base / Visita (1 Hora)</span>
+              <span id="payment-summary-base-rate">$18.000</span>
+            </div>
+            <div class="summary-row">
+              <span>Comisión de Plataforma (5%)</span>
+              <span id="payment-summary-fee">$900</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total a Pagar</span>
+              <span id="payment-summary-total">$18.900</span>
+            </div>
+          </div>
+
+          <!-- Caja de pago Webpay Simulado -->
+          <div class="webpay-box">
+            <div class="webpay-header">
+              <div class="webpay-logo"><i data-lucide="credit-card" style="display:inline-block; vertical-align:middle; margin-right:4px;"></i> webpay<strong>plus</strong></div>
+              <span style="font-size:0.75rem; background:rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 4px;">Transacción Segura</span>
+            </div>
+            <form id="webpay-payment-form" class="webpay-form">
+              <div class="form-group" style="margin-bottom: 1rem;">
+                <label style="color: white; font-size: 0.8rem;">Número de Tarjeta</label>
+                <input type="text" id="wp-card-number" placeholder="4557 8890 1234 5678" maxlength="19" required>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label style="color: white; font-size: 0.8rem;">Vencimiento</label>
+                  <input type="text" id="wp-card-expiry" placeholder="MM/AA" maxlength="5" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label style="color: white; font-size: 0.8rem;">CVV</label>
+                  <input type="password" id="wp-card-cvv" placeholder="123" maxlength="3" required>
+                </div>
+              </div>
+              
+              <button type="submit" class="btn btn-primary" style="width: 100%; background-color: var(--success); color: white; border: none; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4); margin-top: 1rem; font-weight: 700;">
+                <i data-lucide="shield-check"></i> Autorizar Pago
+              </button>
+            </form>
+          </div>
+
+          <div style="display: flex; justify-content: flex-start; margin-top: 1.5rem;">
+            <button class="btn btn-secondary" id="booking-prev-3-btn"><i data-lucide="arrow-left"></i> Atrás</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. MODAL PARA DEJAR CALIFICACIÓN / COMENTARIO (CLIENTE) -->
+  <div class="modal-backdrop" id="review-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Calificar Servicio</h3>
+        <button class="modal-close" id="review-modal-close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Tu opinión es fundamental para mantener el boca a boca transparente y justo en la red.</p>
+        
+        <form id="review-form">
+          <div class="form-group" style="text-align: center; margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Calificación</label>
+            <div style="display: flex; justify-content: center; gap: 0.5rem; font-size: 2rem; color: #cbd5e1;" id="star-rating-selector">
+              <i data-lucide="star" class="star-select" data-value="1" style="cursor: pointer;"></i>
+              <i data-lucide="star" class="star-select" data-value="2" style="cursor: pointer;"></i>
+              <i data-lucide="star" class="star-select" data-value="3" style="cursor: pointer;"></i>
+              <i data-lucide="star" class="star-select" data-value="4" style="cursor: pointer;"></i>
+              <i data-lucide="star" class="star-select" data-value="5" style="cursor: pointer;"></i>
+            </div>
+            <input type="hidden" id="review-rating-value" value="0">
+          </div>
+
+          <div class="form-group">
+            <label for="review-comment">Tu Comentario / Experiencia</label>
+            <textarea id="review-comment" rows="4" required placeholder="Cuéntale a la comunidad qué tal fue el servicio, la puntualidad, limpieza y calidad..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Publicar Calificación</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificaciones -->
+  <div class="toast" id="app-toast">
+    <i data-lucide="info" id="toast-icon"></i>
+    <span id="toast-message">Notificación</span>
+  </div>
+
+  <!-- Carga de Módulos de Javascript -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
